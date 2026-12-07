@@ -1,6 +1,6 @@
-# Project 1 - LZW Compression for Text and Images
+# LZW Compression for Text and Images
 
-This project was developed for **COMP204 – Programming Studio**.
+A course project for **COMP204 – Programming Studio** at MEF University.
 It implements **Lempel-Ziv-Welch (LZW)** compression and decompression for text files and image files, and provides a **Tkinter-based graphical user interface (GUI)** to test all implemented levels.
 
 ## Project Overview
@@ -15,6 +15,32 @@ The project consists of five functional levels and one GUI level:
 - **Level 6:** Graphical User Interface (GUI) for running all levels
 
 The aim of the project is to understand how **dictionary-based lossless compression** works, how image data can be transformed into compressible sequences, and how preprocessing methods such as **difference images** affect compression performance.
+
+---
+
+## GUI
+
+The Tkinter interface runs every level: pick an input file, level and operation, then compare sizes, entropy and average code length in the run summary.
+
+![LZW GUI](docs/gui.png)
+
+---
+
+## Results
+
+Measured by running the project's own compression and decompression functions on a text sample and two standard test images from [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html). Every file was decompressed again and matched the original exactly (lossless).
+
+| Level | Mode | Input | Original | Compressed | Size saved |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1 | Text | English text sample, 100 KB | 100,000 B | 44,672 B | 55.3% |
+| 2 | Grayscale | `camera`, 512×512 BMP | 263,222 B | 208,165 B | 20.9% |
+| 3 | Grayscale + difference | `camera`, 512×512 BMP | 263,222 B | 184,799 B | 29.8% |
+| 4 | RGB | `astronaut`, 512×512 BMP | 786,486 B | 682,420 B | 13.2% |
+| 5 | RGB + difference | `astronaut`, 512×512 BMP | 786,486 B | 581,598 B | 26.1% |
+
+Difference coding raised the saving from 20.9% to 29.8% on the grayscale image and from 13.2% to 26.1% on the RGB image. Neighbouring pixels usually have similar values, so the differences cluster around zero and LZW finds many more repeated patterns:
+
+![Original image vs. difference image](docs/difference_image.png)
 
 ---
 
