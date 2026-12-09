@@ -3,6 +3,8 @@
 A course project for **COMP204 – Programming Studio** at MEF University.
 It implements **Lempel-Ziv-Welch (LZW)** compression and decompression for text files and image files, and provides a **Tkinter-based graphical user interface (GUI)** to test all implemented levels.
 
+**▶ Try it in your browser:** watch LZW build its dictionary step by step in the LZW Lab on my portfolio: [dubomr.github.io/#lzw](https://dubomr.github.io/#lzw)
+
 ## Project Overview
 
 The project consists of five functional levels and one GUI level:
